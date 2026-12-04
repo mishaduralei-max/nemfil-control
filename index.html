@@ -4,242 +4,477 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101116">
+<meta name="theme-color" content="#090d18">
 <title>NEMFIL CONTROL</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#101116;color:#f4f4f7;
- font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
- padding:22px 16px 40px;
-}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
-.logo{font-size:23px;font-weight:800;letter-spacing:1px}
-.sub{font-size:10px;color:#777b8d;letter-spacing:2px;margin-top:4px}
-.clock{font-size:13px;color:#aab0c5}
-nav{display:flex;gap:8px;overflow-x:auto;margin-bottom:22px}
-nav button,.action{
- background:#20222c;border:1px solid #303341;color:#c5c8d5;
- border-radius:12px;padding:11px 14px;white-space:nowrap;
-}
-nav button.active{background:#e2e8ff;color:#151722;border-color:#e2e8ff}
-h1{font-size:26px;margin:0 0 7px}
-.muted{color:#85899b;font-size:13px}
-.card{
- background:#1b1d26;border:1px solid #2b2e3b;
- border-radius:19px;padding:18px;margin-top:15px;
-}
-.card h3{margin:0 0 14px;font-size:15px}
-.big{font-size:34px;font-weight:750;margin:10px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-input,textarea,select{
- width:100%;padding:13px;border-radius:11px;
- border:1px solid #353847;background:#11131a;
- color:white;font:inherit;margin:5px 0 10px;
-}
-button{font:inherit;cursor:pointer}
-.primary{
- background:#dce4ff;color:#141722;border:0;
- padding:12px 16px;border-radius:11px;font-weight:700;
-}
-.item{
- padding:12px 0;border-bottom:1px solid #30323d;
- display:flex;justify-content:space-between;gap:10px;
-}
-.item:last-child{border:0}
-.delete{color:#ff8585;background:none;border:0}
-.hidden{display:none}
-section{animation:appear .2s ease}
-@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+body{margin:0;background:#090d18;color:#f4f6ff;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;padding:18px 14px 40px}
+.app{max-width:760px;margin:auto}
+header{padding:14px 3px 22px}
+.logo{font-size:25px;font-weight:850;letter-spacing:1.5px}
+.logo span{color:#8190ff}
+.subtitle{font-size:12px;color:#8993aa;margin-top:5px}
+.clock{font-size:35px;font-weight:750;margin-top:22px;letter-spacing:1px}
+.date{font-size:13px;color:#8993aa;margin-top:4px}
+nav{display:flex;gap:7px;overflow-x:auto;padding:5px 0 16px}
+nav button,.day{border:1px solid #273149;background:#121a2c;color:#aab4ca;border-radius:12px;padding:12px 15px;white-space:nowrap;font-size:13px}
+nav button.active,.day.active{background:#6578ff;color:white;border-color:#6578ff}
+section{display:none}
+section.active{display:block}
+h2{font-size:21px;margin:5px 0 16px}
+h3{font-size:15px;margin:0 0 13px}
+.card{background:#111a2c;border:1px solid #263149;border-radius:18px;padding:17px;margin-bottom:14px}
+.muted{color:#8e9ab3;font-size:12px}
+.status{font-size:11px;letter-spacing:1px;color:#91a1ff;font-weight:750;margin-bottom:10px}
+.current-name{font-size:21px;font-weight:750;margin-bottom:8px}
+.countdown{font-size:30px;font-weight:800;letter-spacing:.5px}
+.progress{height:6px;background:#29334a;border-radius:10px;overflow:hidden;margin-top:14px}
+.progress div{height:100%;background:#8290ff;width:0%;transition:width .5s}
+.info-row{display:flex;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#172137;border-radius:14px;padding:15px}
+.stat b{display:block;font-size:25px;margin-bottom:5px}
+.days{display:flex;gap:7px;overflow-x:auto;padding:4px 0 15px}
+.day{padding:10px 13px}
+input,textarea,select{width:100%;background:#0b1220;border:1px solid #2a3550;color:white;border-radius:11px;padding:13px;margin:5px 0 12px;font-size:14px;outline:none}
+textarea{min-height:95px;resize:vertical}
+label{font-size:12px;color:#929db6}
+.primary{width:100%;border:0;border-radius:12px;padding:14px;background:#6578ff;color:white;font-size:14px;font-weight:700}
+.lesson,.task,.note{background:#172137;border:1px solid #293650;border-radius:13px;padding:14px;margin:9px 0}
+.lesson{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lesson-time{color:#98a6ff;font-size:13px;font-weight:700;margin-bottom:5px}
+.lesson-name{font-weight:700;font-size:14px}
+.lesson-room{font-size:12px;color:#929db6;margin-top:5px}
+.delete{border:0;background:#38232e;color:#ff91a4;border-radius:9px;padding:9px 11px}
+.task{display:flex;align-items:center;gap:10px}
+.task input{width:auto;margin:0}
+.task span{flex:1}
+.done{text-decoration:line-through;color:#7e879d}
+.note{white-space:pre-wrap;overflow-wrap:anywhere}
+.empty{text-align:center;color:#8290a9;padding:24px 10px;font-size:13px}
+.next-box{background:#172137;border-radius:14px;padding:14px;margin-top:12px}
+footer{text-align:center;color:#58627a;font-size:11px;margin-top:28px}
 </style>
 </head>
 <body>
+<div class="app">
 
 <header>
- <div>
-  <div class="logo">NEMFIL CONTROL</div>
-  <div class="sub">PERSONAL DASHBOARD</div>
- </div>
- <div class="clock" id="clock">00:00</div>
+<div class="logo">NEMFIL <span>CONTROL</span></div>
+<div class="subtitle">PERSONAL SCHOOL DASHBOARD</div>
+<div class="clock" id="clock">00:00:00</div>
+<div class="date" id="date"></div>
 </header>
 
 <nav>
- <button class="active" onclick="show('home',this)">Главная</button>
- <button onclick="show('schedule',this)">Расписание</button>
- <button onclick="show('tasks',this)">Задачи</button>
- <button onclick="show('notes',this)">Заметки</button>
+<button class="active" onclick="show('home',this)">Главная</button>
+<button onclick="show('schedule',this)">Расписание</button>
+<button onclick="show('tasks',this)">Задачи</button>
+<button onclick="show('notes',this)">Заметки</button>
 </nav>
 
-<section id="home">
- <h1>Панель управления</h1>
- <div class="muted" id="date"></div>
+<section id="home" class="active">
+<h2>Твой учебный день</h2>
 
- <div class="card">
-  <div class="muted">ТВОЁ РАСПИСАНИЕ</div>
-  <div class="big" id="lessonCount">0 уроков</div>
-  <div class="muted">Добавляй и меняй уроки в разделе расписания.</div>
- </div>
+<div class="card">
+<div class="status" id="status">ЗАГРУЗКА</div>
+<div class="current-name" id="currentName">Проверяем расписание...</div>
+<div class="countdown" id="countdown">--:--:--</div>
+<div class="muted" id="countdownLabel">До конца урока</div>
+<div class="progress"><div id="progressBar"></div></div>
+<div class="info-row">
+<span class="muted" id="lessonTime"></span>
+<span class="muted" id="lessonDay"></span>
+</div>
+</div>
 
- <div class="grid">
-  <div class="card">
-   <div class="muted">ЗАДАЧИ</div>
-   <div class="big" id="taskCount">0</div>
-   <div class="muted">Всего задач</div>
-  </div>
-  <div class="card">
-   <div class="muted">ЗАМЕТКИ</div>
-   <div class="big" id="noteCount">0</div>
-   <div class="muted">Сохранено</div>
-  </div>
- </div>
+<div class="card">
+<div class="status">СЛЕДУЮЩИЙ УРОК</div>
+<div class="current-name" id="nextName">—</div>
+<div class="info-row">
+<span class="muted" id="nextTime">—</span>
+<span class="muted" id="nextCountdown">—</span>
+</div>
+</div>
 
- <div class="card">
-  <h3>Быстрые действия</h3>
-  <button class="primary" onclick="show('schedule')">+ Добавить урок</button>
-  <button class="action" onclick="show('tasks')">+ Добавить задачу</button>
- </div>
+<div class="card">
+<h3>Статистика</h3>
+<div class="stats">
+<div class="stat"><b id="lessonCount">0</b><span class="muted">Всего уроков</span></div>
+<div class="stat"><b id="taskCount">0</b><span class="muted">Активных задач</span></div>
+<div class="stat"><b id="noteCount">0</b><span class="muted">Заметок</span></div>
+<div class="stat"><b id="doneCount">0</b><span class="muted">Выполнено задач</span></div>
+</div>
+</div>
 </section>
 
-<section id="schedule" class="hidden">
- <h1>Расписание</h1>
- <div class="muted">Управляй своими уроками</div>
- <div class="card">
-  <h3>Новый урок</h3>
-  <input id="lessonName" placeholder="Название предмета">
-  <input id="lessonTime" type="time">
-  <input id="lessonEnd" type="time">
-  <input id="lessonRoom" placeholder="Кабинет (необязательно)">
-  <select id="lessonDay">
-   <option value="1">Понедельник</option>
-   <option value="2">Вторник</option>
-   <option value="3">Среда</option>
-   <option value="4">Четверг</option>
-   <option value="5">Пятница</option>
-   <option value="6">Суббота</option>
-   <option value="0">Воскресенье</option>
-  </select>
-  <button class="primary" onclick="addLesson()">Сохранить урок</button>
- </div>
- <div class="card">
-  <h3>Уроки на выбранный день</h3>
-  <select id="filterDay" onchange="renderLessons()">
-   <option value="1">Понедельник</option>
-   <option value="2">Вторник</option>
-   <option value="3">Среда</option>
-   <option value="4">Четверг</option>
-   <option value="5">Пятница</option>
-   <option value="6">Суббота</option>
-   <option value="0">Воскресенье</option>
-  </select>
-  <div id="lessonList"></div>
- </div>
+<section id="schedule">
+<h2>Расписание недели</h2>
+<div class="days" id="days"></div>
+<div class="card">
+<h3 id="selectedDay">Понедельник</h3>
+<div id="lessons"></div>
+</div>
+
+<div class="card">
+<h3>Добавить урок</h3>
+<form id="lessonForm">
+<label>Название предмета</label>
+<input id="lessonName" placeholder="Например, Математика" required>
+<label>День недели</label>
+<select id="lessonDay">
+<option>Понедельник</option>
+<option>Вторник</option>
+<option>Среда</option>
+<option>Четверг</option>
+<option>Пятница</option>
+<option>Суббота</option>
+<option>Воскресенье</option>
+</select>
+<label>Начало</label>
+<input id="lessonStart" type="time" required>
+<label>Окончание</label>
+<input id="lessonEnd" type="time" required>
+<label>Кабинет</label>
+<input id="lessonRoom" placeholder="Необязательно">
+<button class="primary" type="submit">+ Добавить урок</button>
+</form>
+</div>
 </section>
 
-<section id="tasks" class="hidden">
- <h1>Мои задачи</h1>
- <div class="muted">Не забывай о важных делах</div>
- <div class="card">
-  <input id="taskInput" placeholder="Что нужно сделать?">
-  <button class="primary" onclick="addTask()">Добавить задачу</button>
- </div>
- <div class="card"><div id="taskList"></div></div>
+<section id="tasks">
+<h2>Мои задачи</h2>
+<div class="card">
+<form id="taskForm">
+<label>Новая задача</label>
+<input id="taskInput" placeholder="Что нужно сделать?" required>
+<button class="primary" type="submit">+ Добавить задачу</button>
+</form>
+</div>
+<div id="taskList"></div>
 </section>
 
-<section id="notes" class="hidden">
- <h1>Заметки</h1>
- <div class="muted">Быстрые мысли и записи</div>
- <div class="card">
-  <textarea id="noteInput" rows="4" placeholder="Напиши что-нибудь..."></textarea>
-  <button class="primary" onclick="addNote()">Сохранить заметку</button>
- </div>
- <div class="card"><div id="noteList"></div></div>
+<section id="notes">
+<h2>Мои заметки</h2>
+<div class="card">
+<form id="noteForm">
+<label>Текст заметки</label>
+<textarea id="noteInput" placeholder="Запиши свою мысль..." required></textarea>
+<button class="primary" type="submit">+ Сохранить заметку</button>
+</form>
+</div>
+<div id="noteList"></div>
 </section>
+
+<footer>NEMFIL CONTROL • VERSION 2.0</footer>
+</div>
 
 <script>
-const load=(key, fallback)=>JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback));
-let lessons=load("nemfil_lessons",[]);
-let tasks=load("nemfil_tasks",[]);
-let notes=load("nemfil_notes",[]);
+const days=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
+
+const initialLessons=[
+['Понедельник','РОВ','08:30','09:15'],
+['Понедельник','Физика','09:30','10:15'],
+['Понедельник','ОБЗР','10:25','11:10'],
+['Понедельник','Русский язык','11:30','12:15'],
+['Понедельник','Физика','12:30','13:15'],
+['Понедельник','Информатика','13:30','14:15'],
+['Понедельник','Алгебра','14:30','15:15'],
+
+['Вторник','Физкультура','08:30','09:15'],
+['Вторник','Химия','09:30','10:15'],
+['Вторник','Литература','10:25','11:10'],
+['Вторник','Информатика','11:30','12:15'],
+['Вторник','Информатика','12:30','13:15'],
+['Вторник','Алгебра','13:30','14:15'],
+['Вторник','Английский язык','14:30','15:15'],
+['Вторник','Функциональная грамотность','15:30','16:15'],
+
+['Среда','Физика','08:30','09:15'],
+['Среда','Английский язык','09:30','10:15'],
+['Среда','Русский язык','10:25','11:10'],
+['Среда','Английский язык','11:30','12:15'],
+['Среда','География','12:30','13:15'],
+['Среда','Геометрия','13:30','14:15'],
+['Среда','История','14:30','15:15'],
+['Среда','Основы военной подготовки','16:15','17:00'],
+
+['Четверг','Физкультура','08:30','09:15'],
+['Четверг','Физика','09:30','10:15'],
+['Четверг','Литература','10:25','11:10'],
+['Четверг','Обществознание','11:30','12:15'],
+['Четверг','Физика','12:30','13:15'],
+['Четверг','Геометрия','13:30','14:15'],
+['Четверг','История','14:30','15:15'],
+['Четверг','Россия — мои горизонты','15:30','16:15'],
+
+['Пятница','Информатика','08:30','09:15'],
+['Пятница','Биология','09:30','10:15'],
+['Пятница','Индивидуальный проект','10:25','11:10'],
+['Пятница','Литература','11:30','12:15'],
+['Пятница','Вероятность и статистика','12:30','13:15'],
+['Пятница','Обществознание','13:30','14:15'],
+['Пятница','Физкультура','14:30','15:15']
+];
+
+let lessons=[];
+const importedKey='nemfil_school_v2_imported';
+
+if(localStorage.getItem(importedKey)){
+ lessons=JSON.parse(localStorage.getItem('nemfil_lessons')||'[]');
+}else{
+ lessons=initialLessons.map((l,i)=>({
+  id:'school_'+i,
+  day:l[0],
+  name:l[1],
+  time:l[2],
+  end:l[3],
+  room:''
+ }));
+ localStorage.setItem('nemfil_lessons',JSON.stringify(lessons));
+ localStorage.setItem(importedKey,'yes');
+}
+
+let tasks=JSON.parse(localStorage.getItem('nemfil_tasks')||'[]');
+let notes=JSON.parse(localStorage.getItem('nemfil_notes')||'[]');
+
+function safe(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
 
 function save(){
- localStorage.setItem("nemfil_lessons",JSON.stringify(lessons));
- localStorage.setItem("nemfil_tasks",JSON.stringify(tasks));
- localStorage.setItem("nemfil_notes",JSON.stringify(notes));
- update();
+ localStorage.setItem('nemfil_lessons',JSON.stringify(lessons));
+ localStorage.setItem('nemfil_tasks',JSON.stringify(tasks));
+ localStorage.setItem('nemfil_notes',JSON.stringify(notes));
+ updateStats();
 }
+
 function show(id,button){
- document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
- document.getElementById(id).classList.remove("hidden");
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- if(button)button.classList.add("active");
- if(id==="schedule")renderLessons();
- if(id==="tasks")renderTasks();
- if(id==="notes")renderNotes();
+ document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
 }
-function addLesson(){
- const name=document.getElementById("lessonName").value.trim();
- const time=document.getElementById("lessonTime").value;
- const end=document.getElementById("lessonEnd").value;
- const room=document.getElementById("lessonRoom").value.trim();
- const day=Number(document.getElementById("lessonDay").value);
- if(!name||!time||!end){alert("Заполни предмет и время начала и окончания");return}
- lessons.push({id:Date.now(),name,time,end,room,day});
- lessons.sort((a,b)=>a.time.localeCompare(b.time));
- save();renderLessons();
- document.getElementById("lessonName").value="";
- document.getElementById("lessonTime").value="";
- document.getElementById("lessonEnd").value="";
- document.getElementById("lessonRoom").value="";
+
+function renderDays(){
+ document.getElementById('days').innerHTML=days.map(d=>
+ `<button class="day ${d===selectedDay?'active':''}" onclick="selectDay('${d}')">${d.slice(0,2)}</button>`
+ ).join('');
+ document.getElementById('selectedDay').textContent=selectedDay;
 }
+
+let selectedDay='Понедельник';
+
+function selectDay(day){
+ selectedDay=day;
+ renderDays();
+ renderLessons();
+}
+
 function renderLessons(){
- const day=Number(document.getElementById("filterDay").value);
- const list=lessons.filter(x=>x.day===day).sort((a,b)=>a.time.localeCompare(b.time));
- document.getElementById("lessonList").innerHTML=list.length?list.map(x=>
- `<div class="item"><div><b>${safe(x.name)}</b><div class="muted">${x.time}–${x.end} · ${safe(x.room||"Кабинет не указан")}</div></div><button class="delete" onclick="removeLesson(${x.id})">Удалить</button></div>`
- ).join(""):"<div class='muted'>Пока нет уроков</div>";
+ const list=lessons.filter(l=>l.day===selectedDay).sort((a,b)=>a.time.localeCompare(b.time));
+ const el=document.getElementById('lessons');
+ if(!list.length){
+  el.innerHTML='<div class="empty">На этот день уроков пока нет</div>';
+  return;
+ }
+ el.innerHTML=list.map(l=>`
+ <div class="lesson">
+  <div>
+   <div class="lesson-time">${safe(l.time)} — ${safe(l.end)}</div>
+   <div class="lesson-name">${safe(l.name)}</div>
+   <div class="lesson-room">${l.room?'Кабинет: '+safe(l.room):''}</div>
+  </div>
+  <button class="delete" onclick="deleteLesson('${l.id}')">Удалить</button>
+ </div>`).join('');
 }
-function removeLesson(id){lessons=lessons.filter(x=>x.id!==id);save();renderLessons()}
-function addTask(){
- const value=document.getElementById("taskInput").value.trim();
+
+function deleteLesson(id){
+ lessons=lessons.filter(l=>l.id!==id);
+ save();
+ renderLessons();
+}
+
+document.getElementById('lessonForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=document.getElementById('lessonName').value.trim();
+ const day=document.getElementById('lessonDay').value;
+ const time=document.getElementById('lessonStart').value;
+ const end=document.getElementById('lessonEnd').value;
+ const room=document.getElementById('lessonRoom').value.trim();
+ if(!name||!time||!end)return;
+ if(end<=time){alert('Окончание должно быть позже начала');return;}
+ lessons.push({id:String(Date.now()),name,day,time,end,room});
+ selectedDay=day;
+ e.target.reset();
+ renderDays();
+ renderLessons();
+ save();
+});
+
+document.getElementById('taskForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const value=document.getElementById('taskInput').value.trim();
  if(!value)return;
- tasks.push({id:Date.now(),text:value,done:false});
- document.getElementById("taskInput").value="";
- save();renderTasks();
-}
+ tasks.push({id:String(Date.now()),text:value,done:false});
+ e.target.reset();
+ save();
+ renderTasks();
+});
+
 function renderTasks(){
- document.getElementById("taskList").innerHTML=tasks.length?tasks.map(x=>
- `<div class="item"><label><input style="width:auto;margin:0" type="checkbox" ${x.done?"checked":""} onchange="toggleTask(${x.id})"> ${safe(x.text)}</label><button class="delete" onclick="removeTask(${x.id})">×</button></div>`
- ).join(""):"<div class='muted'>Задач пока нет</div>";
+ const el=document.getElementById('taskList');
+ if(!tasks.length){el.innerHTML='<div class="empty">Задач пока нет</div>';return;}
+ el.innerHTML=tasks.map(t=>`
+ <div class="task">
+  <input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${t.id}')">
+  <span class="${t.done?'done':''}">${safe(t.text)}</span>
+  <button class="delete" onclick="deleteTask('${t.id}')">×</button>
+ </div>`).join('');
 }
-function toggleTask(id){tasks=tasks.map(x=>x.id===id?{...x,done:!x.done}:x);save();renderTasks()}
-function removeTask(id){tasks=tasks.filter(x=>x.id!==id);save();renderTasks()}
-function addNote(){
- const value=document.getElementById("noteInput").value.trim();
+
+function toggleTask(id){
+ tasks=tasks.map(t=>t.id===id?{...t,done:!t.done}:t);
+ save();
+ renderTasks();
+}
+
+function deleteTask(id){
+ tasks=tasks.filter(t=>t.id!==id);
+ save();
+ renderTasks();
+}
+
+document.getElementById('noteForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const value=document.getElementById('noteInput').value.trim();
  if(!value)return;
- notes.unshift({id:Date.now(),text:value});
- document.getElementById("noteInput").value="";
- save();renderNotes();
-}
+ notes.unshift({id:String(Date.now()),text:value});
+ e.target.reset();
+ save();
+ renderNotes();
+});
+
 function renderNotes(){
- document.getElementById("noteList").innerHTML=notes.length?notes.map(x=>
- `<div class="item"><span>${safe(x.text)}</span><button class="delete" onclick="removeNote(${x.id})">×</button></div>`
- ).join(""):"<div class='muted'>Заметок пока нет</div>";
+ const el=document.getElementById('noteList');
+ if(!notes.length){el.innerHTML='<div class="empty">Заметок пока нет</div>';return;}
+ el.innerHTML=notes.map(n=>`
+ <div class="note">${safe(n.text)}
+  <div style="text-align:right;margin-top:10px">
+   <button class="delete" onclick="deleteNote('${n.id}')">Удалить</button>
+  </div>
+ </div>`).join('');
 }
-function removeNote(id){notes=notes.filter(x=>x.id!==id);save();renderNotes()}
-function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function update(){
- document.getElementById("lessonCount").textContent=lessons.length+" уроков";
- document.getElementById("taskCount").textContent=tasks.length;
- document.getElementById("noteCount").textContent=notes.length;
+
+function deleteNote(id){
+ notes=notes.filter(n=>n.id!==id);
+ save();
+ renderNotes();
 }
+
+function updateStats(){
+ document.getElementById('lessonCount').textContent=lessons.length;
+ document.getElementById('taskCount').textContent=tasks.filter(t=>!t.done).length;
+ document.getElementById('noteCount').textContent=notes.length;
+ document.getElementById('doneCount').textContent=tasks.filter(t=>t.done).length;
+}
+
+function dayName(date){
+ return days[(date.getDay()+6)%7];
+}
+
+function minutesOf(time){
+ const [h,m]=time.split(':').map(Number);
+ return h*60+m;
+}
+
+function formatTime(seconds){
+ seconds=Math.max(0,Math.floor(seconds));
+ const h=Math.floor(seconds/3600);
+ const m=Math.floor((seconds%3600)/60);
+ const s=seconds%60;
+ return [h,m,s].map(v=>String(v).padStart(2,'0')).join(':');
+}
+
+function updateDashboard(now){
+ const today=dayName(now);
+ const todayLessons=lessons.filter(l=>l.day===today).sort((a,b)=>a.time.localeCompare(b.time));
+ const currentMinutes=now.getHours()*60+now.getMinutes()+now.getSeconds()/60;
+ const nowSeconds=now.getHours()*3600+now.getMinutes()*60+now.getSeconds();
+
+ const current=todayLessons.find(l=>currentMinutes>=minutesOf(l.time)&&currentMinutes<minutesOf(l.end));
+ const next=todayLessons.find(l=>minutesOf(l.time)>currentMinutes);
+
+ const status=document.getElementById('status');
+ const name=document.getElementById('currentName');
+ const countdown=document.getElementById('countdown');
+ const label=document.getElementById('countdownLabel');
+ const progress=document.getElementById('progressBar');
+ const time=document.getElementById('lessonTime');
+ const day=document.getElementById('lessonDay');
+
+ day.textContent=today;
+
+ if(current){
+  const start=minutesOf(current.time)*60;
+  const end=minutesOf(current.end)*60;
+  const remaining=end-nowSeconds;
+  const duration=end-start;
+  const elapsed=nowSeconds-start;
+  status.textContent='ИДЁТ УРОК';
+  name.textContent=current.name;
+  countdown.textContent=formatTime(remaining);
+  label.textContent='До конца урока';
+  progress.style.width=Math.max(0,Math.min(100,elapsed/duration*100))+'%';
+  time.textContent=current.time+' — '+current.end;
+ }else if(next){
+  const nextStart=minutesOf(next.time)*60;
+  const previous=todayLessons.filter(l=>minutesOf(l.end)<=currentMinutes).slice(-1)[0];
+  const remaining=nextStart-nowSeconds;
+  status.textContent=previous?'ПЕРЕМЕНА':'ДО НАЧАЛА УРОКА';
+  name.textContent=previous?'Сейчас перемена':'Уроки скоро начнутся';
+  countdown.textContent=formatTime(remaining);
+  label.textContent=previous?'До следующего урока':'До первого урока';
+  progress.style.width='0%';
+  time.textContent=previous?`Перемена после ${previous.name}`:'';
+ }else{
+  status.textContent='УЧЕБНЫЙ ДЕНЬ';
+  name.textContent=todayLessons.length?'Уроки на сегодня закончились':'Сегодня уроков нет';
+  countdown.textContent='—';
+  label.textContent='Отдыхай!';
+  progress.style.width='100%';
+  time.textContent='';
+ }
+
+ if(next){
+  document.getElementById('nextName').textContent=next.name;
+  document.getElementById('nextTime').textContent=next.time+' — '+next.end;
+  document.getElementById('nextCountdown').textContent='Через '+formatTime(minutesOf(next.time)*60-nowSeconds);
+ }else{
+  document.getElementById('nextName').textContent='Больше уроков нет';
+  document.getElementById('nextTime').textContent='';
+  document.getElementById('nextCountdown').textContent='';
+ }
+}
+
 function tick(){
  const now=new Date();
- document.getElementById("clock").textContent=now.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
- document.getElementById("date").textContent=now.toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"});
+ document.getElementById('clock').textContent=now.toLocaleTimeString('ru-RU');
+ document.getElementById('date').textContent=now.toLocaleDateString('ru-RU',{
+  weekday:'long',day:'numeric',month:'long',year:'numeric'
+ });
+ updateDashboard(now);
 }
-update();tick();setInterval(tick,1000);
-renderLessons();renderTasks();renderNotes();
-document.getElementById("filterDay").value=String(new Date().getDay());
+
+renderDays();
+renderLessons();
+renderTasks();
+renderNotes();
+updateStats();
+tick();
+setInterval(tick,1000);
 </script>
 </body>
 </html>
